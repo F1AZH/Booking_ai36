@@ -165,7 +165,7 @@ class RoomDetailSerializers(serializers.ModelSerializer):
     image_room = RoomImageSerializers(many=True, read_only=True)
     class Meta:
         model = Room
-        fields = ['hotel', 'room_number', 'room_type', 'room_status', 'price', 'description', 'max_quest']
+        fields = ['hotel', 'room_number', 'room_type', 'room_status', 'price', 'description', 'max_quest', 'image_room']
 
 
 class BookingSerializers(serializers.ModelSerializer):
@@ -202,7 +202,7 @@ class HotelDetailSerializers(serializers.ModelSerializer):
     count_people = serializers.SerializerMethodField()
     class Meta:
         model = Hotel
-        fields = ['hotel_name','image_hotel','hotel_stars','city','country','street','postal_index',
+        fields = ['hotel_name','image_hotel','hotel_star','city','country','street','postal_index',
                   'hotel_map','service','description','room_hotel','review_hotel','average_rating','count_people']
 
     def get_average_rating(self, obj):

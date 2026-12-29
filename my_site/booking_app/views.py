@@ -102,7 +102,7 @@ class HotelListAPIView(generics.ListAPIView):
     queryset = Hotel.objects.all()
     serializer_class = HotelListSerializers
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
-    filterset_class = [HotelFilter]
+    filterset_class = HotelFilter
     search_fields = ['move_name']
     ordering_fields = ['hotel_star']
     pagination_class = HotelPagination
@@ -122,7 +122,7 @@ class RoomListAPIView(generics.ListAPIView):
     queryset = Room.objects.all()
     serializer_class = RoomListSerializers
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
-    filterset_class = [RoomFilter]
+    filterset_class = RoomFilter
     search_fields = ['room_number']
     ordering_fields = ['price']
     pagination_class = RoomPagination

@@ -104,7 +104,7 @@ class Room(models.Model):
 
 class RoomImage(models.Model):
     room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name='image_room')
-    room_image = models.ImageField(upload_to='room_images/')
+    room_image = models.ImageField(upload_to='room_images/', null=True, blank=True)
 
 
 class Booking(models.Model):
